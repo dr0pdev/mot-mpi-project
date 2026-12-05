@@ -1,0 +1,8 @@
+# Copy this file to `hostfile` (gitignored) and replace with your 3 Tailscale IPs.
+# Verify IPs with: tailscale status
+# Rank 0 (Coordinator + GUI + Shard 0)
+100.64.0.1 slots=1
+# Rank 1 (Worker + Shard 1)
+100.64.0.2 slots=1
+# Rank 2 (Worker + Shard 2)
+100.64.0.3 slots=1

@@ -1,0 +1,29 @@
+# Raw MOT CSV & ZIP datasets (NEVER commit or submit)
+*.csv
+*.zip
+data/
+
+# Generated SQLite databases & journals (NEVER commit or submit)
+*.db
+*.db-wal
+*.db-shm
+db/
+test_db/
+test_sample_data/
+
+# Local caches & Python environments
+cache/
+*.pkl
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Cluster hostfile (each team puts their Tailscale IPs here)
+hostfile
+
+# OS & packaging artifacts
+.DS_Store
+Thumbs.db
+submission.zip

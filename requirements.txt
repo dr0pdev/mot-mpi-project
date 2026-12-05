@@ -1,0 +1,12 @@
+# Core dependencies for COMP 410 Distributed MOT Database & Visualization
+# Note: sqlite3 and tkinter are part of the Python standard library.
+#
+# On Ubuntu 24.04 (WSL2 & Parallels VM — recommended for mixed macOS + Windows MPI):
+#   sudo apt update && sudo apt install -y openmpi-bin libopenmpi-dev python3-mpi4py python3-matplotlib python3-tk openssh-server
+#
+# On macOS (for optional native GUI client via --connect):
+#   brew install python-tk@3.12
+#   pip3 install -r requirements.txt
+
+mpi4py>=3.1.5
+matplotlib>=3.8.0
