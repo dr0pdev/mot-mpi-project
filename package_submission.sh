@@ -20,8 +20,7 @@ zip -r "${OUT_ZIP}" \
   scripts/ \
   screenshots/ \
   report/ \
-  presentation/ \
-  -x "*.csv" "*.zip" "*.db" "*.db-wal" "*.db-shm" "*.pkl" "*__pycache__*" "*.pyc" "*.DS_Store"
+  -x "*.csv" "*.zip" "*.db" "*.db-wal" "*.db-shm" "*.pkl" "*__pycache__*" "*.pyc" "*.DS_Store" "*.venv*"
 
 echo ""
 echo "=== Verifying Submission Zip Contents ==="

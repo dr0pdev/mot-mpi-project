@@ -96,16 +96,16 @@ Each teammate downloads **MOT Testing Data Results (2021)** (NOT the failure ite
 
 1. **Quick Dev Test (100k rows/file):**
    ```bash
-   mpirun --hostfile hostfile -np 3 \
-     -mca btl_tcp_if_include 100.64.0.0/10 \
-     -mca oob_tcp_if_include 100.64.0.0/10 \
+   mpirun --hostfile hostfile -np 3 --wdir "$(pwd)" \
+     -mca btl_tcp_if_include tailscale0 \
+     --prtemca oob_tcp_if_include tailscale0 \
      python3 import_data.py --dev
    ```
 2. **Full-Data Import (for Final Screenshots & +2 ABS Cluster Bonus):**
    ```bash
-   mpirun --hostfile hostfile -np 3 \
-     -mca btl_tcp_if_include 100.64.0.0/10 \
-     -mca oob_tcp_if_include 100.64.0.0/10 \
+   mpirun --hostfile hostfile -np 3 --wdir "$(pwd)" \
+     -mca btl_tcp_if_include tailscale0 \
+     --prtemca oob_tcp_if_include tailscale0 \
      python3 import_data.py --all
    ```
    *(Or use default `--limit 1000000` for the 1,000,000 rows/file baseline, then `--all` for the full-data screenshots.)*
@@ -118,11 +118,10 @@ On Coordinator (Rank 0):
 ./run_cluster.sh
 ```
 1. Check **Tab 3 (Cluster Status)** to verify all 3 ranks, hostnames, Tailscale IPs, and shard counts are online.
-2. Run **1-node vs 2-node vs 3-node benchmarks** for the report:
+2. Run **1-node vs 3-node benchmarks** for the report:
    ```bash
-   mpirun --hostfile hostfile -np 1 python3 benchmarks.py
-   mpirun --hostfile hostfile -np 2 -mca btl_tcp_if_include 100.64.0.0/10 -mca oob_tcp_if_include 100.64.0.0/10 python3 benchmarks.py
-   mpirun --hostfile hostfile -np 3 -mca btl_tcp_if_include 100.64.0.0/10 -mca oob_tcp_if_include 100.64.0.0/10 python3 benchmarks.py
+   mpirun --hostfile hostfile -np 1 --wdir "$(pwd)" python3 benchmarks.py
+   mpirun --hostfile hostfile -np 3 --wdir "$(pwd)" -mca btl_tcp_if_include tailscale0 --prtemca oob_tcp_if_include tailscale0 python3 benchmarks.py
    ```
 3. Use the **Required Spec Query Presets** in Tab 1 and **Required Spec Reports** in Tab 2 to capture all **9 full-data screenshots** into `screenshots/`.
 

@@ -1,3 +1,9 @@
-# Replace the placeholder below with your unlisted YouTube or Google Drive link
-# demonstrating all 3 computers from 3 homes running MPI together on full data.
-VIDEO_URL=https://replace-with-your-unlisted-cluster-demo-video-link
+# COMP 410 Parallel & Distributed Computing (Fall 2026)
+# Team Members:
+#   - Ahmad Daud (271058497)
+#   - Rana M Dawood (271055228)
+#   - Muhammad Bin Javaid (271046662)
+#
+# Multi-computer cluster demonstration video (3 separate homes connected via Tailscale + OpenMPI 5)
+# is uploaded separately with the LMS submission.
+VIDEO_URL=Submitted separately in LMS submission comment

@@ -158,9 +158,17 @@ class MOTProjectTestSuite(unittest.TestCase):
         bridge = ClusterBridgeServer(coordinator=coord, host="127.0.0.1", port=0)
         thread = threading.Thread(target=bridge.serve_forever, daemon=True)
         thread.start()
-        while bridge._server_sock is None:
-            pass
-        port = bridge._server_sock.getsockname()[1]
+        port = 0
+        for _ in range(200):
+            if bridge._server_sock is not None:
+                try:
+                    port = bridge._server_sock.getsockname()[1]
+                    if port > 0:
+                        break
+                except OSError:
+                    pass
+            threading.Event().wait(0.01)
+        self.assertGreater(port, 0)
 
         client = RemoteBridgeClient(host="127.0.0.1", port=port)
         metrics = client.ping()

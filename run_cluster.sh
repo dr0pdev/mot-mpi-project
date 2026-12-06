@@ -12,10 +12,16 @@ if [[ -n "${DISPLAY:-}" ]]; then
   DISPLAY_ARGS=(-x DISPLAY)
 fi
 
+if ip link show tailscale0 >/dev/null 2>&1; then
+  NET_ARGS=(-mca btl_tcp_if_include tailscale0 --prtemca oob_tcp_if_include tailscale0)
+else
+  NET_ARGS=(-mca btl_tcp_if_include 100.64.0.0/10 -mca oob_tcp_if_include 100.64.0.0/10)
+fi
+
 exec mpirun \
   --hostfile hostfile \
   -np "${NP}" \
-  -mca btl_tcp_if_include 100.64.0.0/10 \
-  -mca oob_tcp_if_include 100.64.0.0/10 \
+  --wdir "$(pwd)" \
+  "${NET_ARGS[@]}" \
   "${DISPLAY_ARGS[@]}" \
   python3 app.py "$@"
